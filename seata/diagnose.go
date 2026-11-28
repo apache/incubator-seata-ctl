@@ -122,15 +122,15 @@ func CollectDiagnoseSnapshot(opts DiagnoseOptions) *DiagnoseSnapshot {
 	}
 	add(CheckResult{Stage: "login token", Status: DiagnoseStatusPass, Message: "login token is available", Evidence: maskToken(token)})
 
-	if response, err := QueryStatus(); err != nil {
+	response, err := QueryStatus()
+	if err != nil {
 		add(CheckResult{Stage: "status", Status: DiagnoseStatusFail, Message: err.Error(), Evidence: HealthCheckURL})
 		addSkipped(add, "status failed", "transaction query", "global lock query")
 		add(diagnoseDBResult(opts, DiagnoseStatusSkip, "skipped because status failed"))
 		finish()
 		return snapshot
-	} else {
-		add(CheckResult{Stage: "status", Status: DiagnoseStatusPass, Message: fmt.Sprintf("found %d node(s)", len(response.Data)), Evidence: HealthCheckURL})
 	}
+	add(CheckResult{Stage: "status", Status: DiagnoseStatusPass, Message: fmt.Sprintf("found %d node(s)", len(response.Data)), Evidence: HealthCheckURL})
 
 	var (
 		transactionResponse *GlobalSessionPageResult

@@ -23,4 +23,3 @@ import (
 )
 
 var defaultHTTPClient = &http.Client{Timeout: 10 * time.Second}
-

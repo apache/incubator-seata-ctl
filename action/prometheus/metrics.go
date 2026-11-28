@@ -165,6 +165,6 @@ func generateTerminalLineChart(response *PromResponse, metricName string) error 
 	// Generate and display the ASCII line chart
 	graph := asciigraph.Plot(yValues, asciigraph.Width(50), asciigraph.Height(10), asciigraph.Caption(metricName))
 
-	tool.Logger.Infof(graph)
+	tool.Logger.Info(graph)
 	return nil
 }

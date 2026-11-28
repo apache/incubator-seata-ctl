@@ -65,7 +65,7 @@ func deploy() error {
 		return err
 	}
 	if seataServer != nil {
-		return fmt.Errorf("seata server already exist! name:" + Name)
+		return fmt.Errorf("seata server %s already exists", Name)
 	}
 	seataServer = &unstructured.Unstructured{
 		Object: map[string]interface{}{

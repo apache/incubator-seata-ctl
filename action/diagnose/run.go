@@ -31,14 +31,14 @@ var RunCmd = newRunCommand()
 
 func newRunCommand() *cobra.Command {
 	var (
-		output        string
-		checkDB       bool
-		dbAddress     string
-		tcpTimeout    time.Duration
-		pageNum       int
-		pageSize      int
-		lockPageNum   int
-		lockPageSize  int
+		output       string
+		checkDB      bool
+		dbAddress    string
+		tcpTimeout   time.Duration
+		pageNum      int
+		pageSize     int
+		lockPageNum  int
+		lockPageSize int
 	)
 
 	cmd := &cobra.Command{
