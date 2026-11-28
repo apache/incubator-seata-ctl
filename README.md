@@ -16,7 +16,7 @@ limitations under the License.
 -->
 # Introduction
 
-This is a CLI tool for [Seata](https://github.com/seata/seata) named `seata-ctl`.
+`seata-ctl` is a command-line administration tool for [Apache Seata (incubating)](https://seata.apache.org/). See the [incubation disclaimer](DISCLAIMER).
 
 ```shell
 $ seata-ctl -h

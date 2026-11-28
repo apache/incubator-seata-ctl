@@ -15,7 +15,7 @@
 # limitations under the License.
 #
 github:
-  description: "The operational tool for Seata-Server."
+  description: "Command-line administration tool for Apache Seata (incubating)"
   homepage: https://seata.apache.org/
   labels:
     - at
