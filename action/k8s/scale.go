@@ -65,7 +65,7 @@ func scale() error {
 		return err
 	}
 	if seataServer == nil {
-		return fmt.Errorf("This seata server does not exits！" + Name)
+		return fmt.Errorf("seata server %s does not exist", Name)
 	}
 	seataServer.Object["spec"].(map[string]interface{})["replicas"] = Replicas
 

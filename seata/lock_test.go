@@ -139,9 +139,9 @@ func TestQueryGlobalLocksErrors(t *testing.T) {
 func TestFormatGlobalLockPageAndCheck(t *testing.T) {
 	success := true
 	response := &GlobalLockPageResult{
-		Code:    CodeOK,
-		Message: "success",
-		Success: &success,
+		Code:     CodeOK,
+		Message:  "success",
+		Success:  &success,
 		PageNum:  intPtr(1),
 		PageSize: intPtr(20),
 		Total:    intPtr(1),

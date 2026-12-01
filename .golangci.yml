@@ -14,23 +14,29 @@
 # limitations under the License.
 # https://golangci-lint.run/usage/configuration#config-file
 
-linters:
-  disable:
-    - typecheck
-    - gocyclo
+version: "2"
 
+linters:
+  exclusions:
+    rules:
+      # These package names are part of the existing import paths.
+      - path: ^action/(common|k8s/utils)/
+        linters: [revive]
+        text: "var-naming: avoid meaningless package names"
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
   enable:
-    - staticcheck
+    - misspell
+    - revive
     - unconvert
+
+formatters:
+  enable:
     - gofmt
     - goimports
-    - revive
-    - ineffassign
-    - vet
-    - unused
-    - misspell
 
 run:
-  deadline: 4m
-  skip-dirs:
-    - ".*/go/pkg/mod/.*"
+  timeout: 4m

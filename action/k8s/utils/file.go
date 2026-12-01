@@ -35,12 +35,12 @@ func GetKubeConfigPath() (string, error) {
 	// Read the configuration file
 	file, err := os.ReadFile(ConfigFileName)
 	if err != nil {
-		return "", fmt.Errorf("failed to read config.yml:" + err.Error())
+		return "", fmt.Errorf("failed to read config.yml: %w", err)
 	}
 	var config model.Config
 	err = yaml.Unmarshal(file, &config)
 	if err != nil {
-		return "", fmt.Errorf("unmarshal failed" + err.Error())
+		return "", fmt.Errorf("unmarshal failed: %w", err)
 	}
 	// Retrieve the context name
 	contextName := config.Context.Kubernetes
@@ -94,7 +94,7 @@ func GetDynamicClient() (*dynamic.DynamicClient, error) {
 	// Create a dynamic client
 	dynamicClient, err := dynamic.NewForConfig(config)
 	if err != nil {
-		return nil, fmt.Errorf("failed to create dynamic client" + err.Error())
+		return nil, fmt.Errorf("failed to create dynamic client: %w", err)
 	}
 	return dynamicClient, nil
 }

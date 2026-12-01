@@ -56,7 +56,7 @@ func TestQueryStatusBuildsRequest(t *testing.T) {
 func TestFormatNodeStatusResponse(t *testing.T) {
 	response := &NodeStatusResponse{
 		BaseResponse: BaseResponse{Code: CodeOK, Message: "success", Success: true},
-		Data: []NodeStatus{{Type: "nacos", Address: "127.0.0.1:7091", Status: "ok"}},
+		Data:         []NodeStatus{{Type: "nacos", Address: "127.0.0.1:7091", Status: "ok"}},
 	}
 
 	tableOutput, err := FormatNodeStatusResponse(response, OutputTable)

@@ -45,7 +45,8 @@ var TuiCmd = &cobra.Command{
 		pageSize, _ := cmd.Flags().GetInt("page-size")
 		checkDB, _ := cmd.Flags().GetBool("check-db")
 		dbAddress, _ := cmd.Flags().GetString("db-address")
-		return tea.NewProgram(newModel(checkDB, dbAddress, pageSize, refreshEvery), tea.WithAltScreen()).Start()
+		_, err := tea.NewProgram(newModel(checkDB, dbAddress, pageSize, refreshEvery), tea.WithAltScreen()).Run()
+		return err
 	},
 }
 
